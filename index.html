@@ -11,7 +11,18 @@
 <meta property="og:description" content="식탁 위에서 검증한 와인을 들여옵니다. 콜레프리시오, 타피즈, 비냐 마티 등 6개 와이너리 48종.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://leevine-official.github.io/">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:image" content="https://leevine-official.github.io/img/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:site_name" content="리바인 LEEVINE">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://leevine-official.github.io/#org","name":"리바인","alternateName":["LEEVINE","주식회사 리바인"],"url":"https://leevine-official.github.io/","logo":"https://leevine-official.github.io/img/logo-512.png","email":"tjswo3274@leevine.com","telephone":"+82-70-8870-3274","foundingDate":"2018","address":{"@type":"PostalAddress","streetAddress":"안중읍 안중북로 131 B동","addressLocality":"평택시","addressRegion":"경기도","addressCountry":"KR"}},{"@type":"WebSite","name":"리바인 LEEVINE","url":"https://leevine-official.github.io/","publisher":{"@id":"https://leevine-official.github.io/#org"}}]}</script>
 <link rel="canonical" href="https://leevine-official.github.io/">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QECDMVFC9S"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-QECDMVFC9S');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
@@ -25,7 +36,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#140a0d);--ink:light-dark(#1d1215,#f4ecee);--mute:light-dark(#6d5a60,#b9a7ad);--deep:#4a0e1f;--red:light-dark(#8c1c3a,#e27a95);--rose:#f2a7b5;--panel:light-dark(#f7f1f2,#1f1216);--line:light-dark(#eadde0,#3b2a2f)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
 h1,h2,h3{font-family:Hahmlet,"Noto Serif KR",serif;line-height:1.15;letter-spacing:-.02em;margin:0;text-wrap:balance}
 h2{font-size:clamp(28px,3.8vw,42px)}
@@ -40,17 +51,19 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <body>
 
 <style>
-.nav{position:sticky;top:0;z-index:20;background:var(--deep);color:#fff;border-bottom:1px solid rgba(255,255,255,.12)}
+.nav{position:sticky;top:0;z-index:20;background:#fff;color:#2a1a1f;border-bottom:1px solid #eadde0}
 .nav .in{display:flex;flex-wrap:wrap;align-items:center;gap:6px 26px;padding:12px max(5vw,16px);max-width:none}
 .logo{font-family:Hahmlet,serif;font-weight:700;font-size:22px;text-decoration:none;letter-spacing:.04em;margin-right:auto}
+.logo{display:inline-flex;align-items:center;gap:10px}
+.logo img{height:48px;width:auto;display:block}
 .logo small{font-family:"Noto Sans KR",sans-serif;font-weight:500;font-size:13px;opacity:.75;margin-left:8px;letter-spacing:0}
 .nav nav{display:flex;flex-wrap:wrap;gap:2px 22px}
 .nav nav a{text-decoration:none;font-size:15px;padding:8px 0;opacity:.88}
-.nav nav a:hover{opacity:1;text-decoration:underline;text-underline-offset:6px}
+.nav nav a:hover{opacity:1;color:#8b2158;text-decoration:underline;text-underline-offset:6px}
 </style>
 <header class="nav">
   <div class="in">
-    <a class="logo" href="#top">LEEVINE<small>리바인</small></a>
+    <a class="logo" href="#top" aria-label="리바인 LEEVINE 홈"><img src="img/lockup.png" alt="LEEVINE" width="188" height="48"></a>
     <nav aria-label="주요 메뉴"><a href="#wines">와인</a><a href="#wineries">와이너리</a><a href="#about">회사소개</a><a href="#contact">납품 문의</a></nav>
   </div>
 </header>
@@ -89,7 +102,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <style>
 .wines .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 32px;margin-bottom:22px}
 .wines .head p{color:var(--mute)}
-.filters{position:sticky;top:57px;z-index:10;background:var(--bg);padding:12px 0;display:grid;gap:10px;border-bottom:1px solid var(--line)}
+.filters{position:sticky;top:72px;z-index:10;background:var(--bg);padding:12px 0;display:grid;gap:10px;border-bottom:1px solid var(--line)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{font:500 15px "Noto Sans KR",sans-serif;min-height:40px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
 .chip[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
@@ -122,7 +135,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
       <div class="chips" id="fCountry" role="group" aria-label="나라"></div>
       <div class="srow">
         <div class="chips" id="fType" role="group" aria-label="종류"></div>
-        <input id="q" type="search" placeholder="와인, 품종, 와이너리 검색" aria-label="와인 검색">
+        <input id="q" type="search" placeholder="와인 이름 일부만 입력해도 돼요 (예: 콜레프리시오 비앙코)" aria-label="와인 검색">
         <span class="count" id="count"></span>
       </div>
     </div>
@@ -224,7 +237,7 @@ form button{font:700 16px "Noto Sans KR",sans-serif;min-height:52px;border:0;bor
 </style>
 <footer class="band foot">
   <div class="in">
-    <div><a class="logo" href="#top">LEEVINE</a><p style="opacity:.8;margin-top:6px">주식회사 리바인 · since 2018</p></div>
+    <div><a class="logo" href="#top" aria-label="리바인 LEEVINE 홈"><img src="img/lockup-white.png" alt="LEEVINE" width="188" height="48"></a><p style="opacity:.8;margin-top:6px">주식회사 리바인 · since 2018</p></div>
     <dl class="biz">
       <dt>대표자</dt><dd>이경재</dd>
       <dt>사업자등록번호</dt><dd>240-81-01208</dd>
@@ -317,6 +330,7 @@ const W=[
  {i:53,p:'marty',n:'차카 샤르도네',e:'Chaka Chardonnay',t:'화이트',v:'2024',g:'샤르도네 100%',a:'13.0%',k:'D.O. Central Valley',s:[],o:'복숭아·바나나·파인애플. 오크 없이 상큼한 클래식 샤르도네.'},
  {i:54,p:'marty',n:'차카 소비뇽 블랑',e:'Chaka Sauvignon Blanc',t:'화이트',v:'2024',g:'소비뇽 블랑 100%',a:'13.5%',k:'D.O. Central Valley',s:[],o:'라임·레몬·자몽·청사과에 허브와 젖은 돌. 차갑고 드라이한 쿨 클라이밋 스타일.'}
 ];
+const ev=(n,p)=>{try{window.gtag&&gtag('event',n,p||{})}catch(e){}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const flag=c=>`<span class="flag" style="flex-direction:${C[c].v?'column':'row'}">${C[c].f.map(x=>`<i style="background:${x}"></i>`).join('')}</span>`;
 const img=w=>`b/p${w.i}.webp`;
@@ -324,6 +338,10 @@ document.getElementById('nWines').textContent=W.length;
 
 document.getElementById('shelf').innerHTML=[16,25,17,13,22,39,21,44,27].map(i=>{const w=W.find(x=>x.i===i);return `<img src="${img(w)}" alt="${esc(w.n)}">`}).join('');
 
+const norm=x=>x.toLowerCase().replace(/[\s·\-’'&.()]/g,'');
+const SYN=[['말백','말벡'],['까베르네','카베르네'],['까쇼','카베르네소비뇽'],['쇼비뇽','소비뇽'],['비안코','비앙코'],['샤도네이','샤르도네'],['샤도네','샤르도네'],['뗌쁘라니요','템프라니요'],['템프라뇨','템프라니요'],['몬텔풀치아노','몬테풀치아노'],['다부르쪼','다브루초'],['아부르쪼','다브루초'],['콜레프레시오','콜레프리시오'],['타피스','타피즈'],['비냐마티','비냐마티'],['피노누아르','피노누아'],['스파클링와인','스파클링'],['샴페인','스파클링'],['백와인','화이트'],['적와인','레드'],['화이트와인','화이트'],['레드와인','레드']];
+const qn=t=>{t=norm(t);for(const[a,b]of SYN)t=t.split(a).join(b);return t};
+const hay=w=>norm([w.n,w.e,w.g,w.t,P[w.p].n,C[P[w.p].c].n,w.k||''].join(' '));
 const st={c:'전체',t:'전체',q:''};
 const countries=['전체',...Object.keys(C).map(k=>C[k].n)];
 const types=['전체','레드','화이트','스파클링'];
@@ -332,19 +350,19 @@ const fC=document.getElementById('fCountry'),fT=document.getElementById('fType')
 function render(){
   chips(fC,countries,'c');chips(fT,types,'t');
   const q=st.q.trim().toLowerCase();
-  const list=W.filter(w=>(st.c==='전체'||C[P[w.p].c].n===st.c)&&(st.t==='전체'||w.t===st.t)&&(!q||[w.n,w.e,w.g,P[w.p].n].join(' ').toLowerCase().includes(q)));
+  const list=W.filter(w=>(st.c==='전체'||C[P[w.p].c].n===st.c)&&(st.t==='전체'||w.t===st.t)&&(!q||q.split(/\s+/).filter(Boolean).every(t=>hay(w).includes(qn(t)))));
   cnt.textContent=`${list.length}종`;
   grid.innerHTML=list.length?list.map(w=>`<button type="button" class="card" data-i="${w.i}"><div class="ph"><span class="type t-${w.t}">${w.t}</span>${w.s.length?`<span class="score">${esc(w.s[0].replace(/\s*\(.*\)/,''))}</span>`:''}<img loading="lazy" src="${img(w)}" alt=""></div><div class="tx"><span class="pr">${esc(P[w.p].n.split(' (')[0])} · ${C[P[w.p].c].n}</span><h3>${esc(w.n)}</h3><span class="meta">${esc(w.v)} · ${esc(w.g)}</span><p class="note">${esc(w.o.split('. ')[0].replace(/\.$/,''))}.</p></div></button>`).join(''):'<p class="empty">조건에 맞는 와인이 없습니다. 필터를 바꿔 보세요.</p>';
 }
-fC.addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){st.c=b.dataset.v;render()}});
-fT.addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){st.t=b.dataset.v;render()}});
+fC.addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){st.c=b.dataset.v;ev('filter_country',{country:st.c});render()}});
+fT.addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){st.t=b.dataset.v;ev('filter_type',{wine_type:st.t});render()}});
 document.getElementById('q').addEventListener('input',e=>{st.q=e.target.value;render()});
 
 const dlg=document.getElementById('dlg'),dB=document.getElementById('dlgB');
 function open(i){
-  const w=W.find(x=>x.i===i);if(!w)return;const p=P[w.p];
+  const w=W.find(x=>x.i===i);if(!w)return;const p=P[w.p];ev('wine_view',{wine_name:w.n,winery:p.n.split(' (')[0],country:C[p.c].n});
   dB.innerHTML=`<div class="ph"><img src="${img(w)}" alt="${esc(w.n)} 병"></div><div class="tx"><span class="pr" style="color:var(--mute);font-size:14px">${esc(p.n)} · ${C[p.c].n}</span><h3 id="dlgT">${esc(w.n)}</h3><span style="color:var(--mute)">${esc(w.e)}</span>${w.s.length?`<div class="aw">${w.s.map(s=>`<span>${esc(s)}</span>`).join('')}</div>`:''}<p>${esc(w.o)}</p><table><tr><th>종류</th><td>${w.t}</td></tr><tr><th>빈티지</th><td>${esc(w.v)}</td></tr><tr><th>품종</th><td>${esc(w.g)}</td></tr><tr><th>산지</th><td>${esc(p.r)}</td></tr><tr><th>알코올</th><td>${esc(w.a)}</td></tr>${w.k?`<tr><th>등급</th><td>${esc(w.k)}</td></tr>`:''}</table><a class="ask" href="#contact" id="ask">이 와인 문의하기</a></div>`;
-  document.getElementById('ask').addEventListener('click',()=>{document.getElementById('wn').value=w.n;dlg.close()});
+  document.getElementById('ask').addEventListener('click',()=>{document.getElementById('wn').value=w.n;ev('wine_inquiry_click',{wine_name:w.n});dlg.close()});
   try{dlg.showModal()}catch(err){dlg.setAttribute('open','')}
 }
 grid.addEventListener('click',e=>{const c=e.target.closest('.card');if(c)open(+c.dataset.i)});
@@ -355,7 +373,8 @@ document.getElementById('wy').innerHTML=Object.entries(P).map(([k,p])=>`<article
 document.getElementById('wy').addEventListener('click',e=>{const b=e.target.closest('.go');if(!b)return;st.c=b.dataset.c;st.t='전체';st.q='';document.getElementById('q').value='';render();document.getElementById('wines').scrollIntoView()});
 
 const f=document.getElementById('f'),msg=document.getElementById('msg');
-f.addEventListener('submit',e=>{e.preventDefault();const miss=['nm','ph','ms'].filter(id=>!document.getElementById(id).value.trim());if(miss.length){msg.textContent='업체명, 연락처, 문의 내용을 적어 주세요.';document.getElementById(miss[0]).focus();return}msg.textContent='입력 확인 완료. 빠른 상담은 070-8870-3274 또는 tjswo3274@leevine.com 으로 연락 주세요.'});
+f.addEventListener('submit',e=>{e.preventDefault();const miss=['nm','ph','ms'].filter(id=>!document.getElementById(id).value.trim());if(miss.length){msg.textContent='업체명, 연락처, 문의 내용을 적어 주세요.';document.getElementById(miss[0]).focus();return}ev('generate_lead',{business_type:document.getElementById('tp').value,wine_name:document.getElementById('wn').value});msg.textContent='입력 확인 완료. 빠른 상담은 070-8870-3274 또는 tjswo3274@leevine.com 으로 연락 주세요.'});
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="tel:"],a[href^="mailto:"]');if(a)ev(a.href.startsWith('tel:')?'phone_click':'email_click',{link_url:a.href})});
 render();
 }
 </script>
