@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>리바인 LEEVINE</title>
+<meta name="claude:search" content="와인 수입을 중심으로 한 F&B 회사 리바인(LEEVINE)의 홈페이지입니다. 이탈리아·아르헨티나·칠레·스페인·미국 6개 와이너리의 와인 48종을 나라, 종류, 이름으로 찾아보고 병 사진과 테이스팅 노트, 수상 내역을 볼 수 있습니다. 진한 버건디 바탕에 실제 와인병이 선반처럼 늘어선 와인 리스트형 웹사이트입니다.">
+<meta name="description" content="리바인(LEEVINE) 와인 수입·유통 — 이탈리아, 아르헨티나, 칠레, 스페인, 미국 6개 와이너리 48종 와인. 레스토랑·바·호텔·보틀숍 납품 문의 070-8870-3274.">
+<meta property="og:title" content="리바인 LEEVINE | 와인 수입·유통">
+<meta property="og:description" content="식탁 위에서 검증한 와인을 들여옵니다. 콜레프리시오, 타피즈, 비냐 마티 등 6개 와이너리 48종.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://leevine-official.github.io/">
+<link rel="canonical" href="https://leevine-official.github.io/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: 와인 수입사 소개, 단정하고 고급스럽게
+   IDEA 레스토랑 와인 리스트 + 셀러 선반
+   PICTURE 버건디 벽 앞 선반에 실제 수입 와인병이 한 줄로 서 있는 장면
+   COLOUR 흰 바탕, 와인 버건디 #4a0e1f 주색, 로제 #f2a7b5 보조, 레드 #8c1c3a 포인트
+   TYPE Hahmlet(제목) + Noto Sans KR(본문)
+   LAYOUT 상단 제목·숫자 → 전폭 병 선반 → 필터 + 와인 카드 그리드; 폰은 1~2열 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#140a0d);--ink:light-dark(#1d1215,#f4ecee);--mute:light-dark(#6d5a60,#b9a7ad);--deep:#4a0e1f;--red:light-dark(#8c1c3a,#e27a95);--rose:#f2a7b5;--panel:light-dark(#f7f1f2,#1f1216);--line:light-dark(#eadde0,#3b2a2f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+h1,h2,h3{font-family:Hahmlet,"Noto Serif KR",serif;line-height:1.15;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,3.8vw,42px)}
+p{margin:0}
+a{color:inherit}
+.band{padding-block:clamp(44px,6vw,88px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin-inline:auto}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:20;background:var(--deep);color:#fff;border-bottom:1px solid rgba(255,255,255,.12)}
+.nav .in{display:flex;flex-wrap:wrap;align-items:center;gap:6px 26px;padding:12px max(5vw,16px);max-width:none}
+.logo{font-family:Hahmlet,serif;font-weight:700;font-size:22px;text-decoration:none;letter-spacing:.04em;margin-right:auto}
+.logo small{font-family:"Noto Sans KR",sans-serif;font-weight:500;font-size:13px;opacity:.75;margin-left:8px;letter-spacing:0}
+.nav nav{display:flex;flex-wrap:wrap;gap:2px 22px}
+.nav nav a{text-decoration:none;font-size:15px;padding:8px 0;opacity:.88}
+.nav nav a:hover{opacity:1;text-decoration:underline;text-underline-offset:6px}
+</style>
+<header class="nav">
+  <div class="in">
+    <a class="logo" href="#top">LEEVINE<small>리바인</small></a>
+    <nav aria-label="주요 메뉴"><a href="#wines">와인</a><a href="#wineries">와이너리</a><a href="#about">회사소개</a><a href="#contact">납품 문의</a></nav>
+  </div>
+</header>
+
+<style>
+.hero{background:var(--deep);color:#fff;padding-bottom:0}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px 56px;align-items:end}
+.hero h1{font-size:clamp(34px,5vw,58px)}
+.hero p{font-size:17px;opacity:.9;margin-top:16px;max-width:32em}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid rgba(255,255,255,.25)}
+.nums div{padding:16px 12px 4px 0}
+.nums b{display:block;font-family:Hahmlet,serif;font-size:clamp(30px,4vw,46px);line-height:1.1;color:var(--rose)}
+.nums span{font-size:14px;opacity:.85}
+.shelf{position:relative;margin-top:clamp(28px,4vw,52px);height:clamp(230px,30vw,380px);display:flex;align-items:flex-end;justify-content:center;gap:clamp(6px,2vw,34px);overflow:hidden;background:radial-gradient(ellipse at 50% 30%,#7a1d38 0,#4a0e1f 70%)}
+.shelf img{height:88%;width:auto;max-width:13vw;object-fit:contain;position:relative;z-index:1;filter:drop-shadow(0 10px 8px rgba(0,0,0,.45))}
+.shelf img:nth-child(even){height:80%}
+.shelf::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22px;background:linear-gradient(#6e4427,#3d2414);border-top:4px solid #a06b42}
+.shelf img{margin-bottom:22px}
+@media(max-width:760px){.hero .top{grid-template-columns:minmax(0,1fr)}.shelf img:nth-child(n+6){display:none}.shelf img{max-width:17vw}}
+</style>
+<section class="band hero" id="top">
+  <div class="in top">
+    <div>
+      <h1>식탁 위에서 검증한 와인을 들여옵니다</h1>
+      <p>리바인은 직접 식당을 운영하는 F&amp;B 회사입니다. 음식과 함께 마셨을 때 빛나는 와인만 골라 이탈리아, 남미, 스페인, 미국에서 수입합니다.</p>
+    </div>
+    <div class="nums">
+      <div><b>5</b><span>개 나라</span></div>
+      <div><b>6</b><span>개 와이너리</span></div>
+      <div><b id="nWines">48</b><span>종 와인</span></div>
+    </div>
+  </div>
+  <div class="shelf" id="shelf" aria-label="리바인이 수입하는 와인병들"></div>
+</section>
+
+<style>
+.wines .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 32px;margin-bottom:22px}
+.wines .head p{color:var(--mute)}
+.filters{position:sticky;top:57px;z-index:10;background:var(--bg);padding:12px 0;display:grid;gap:10px;border-bottom:1px solid var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:500 15px "Noto Sans KR",sans-serif;min-height:40px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.chip:hover{border-color:var(--red)}
+.srow{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.srow input{flex:1 1 220px;font:16px "Noto Sans KR",sans-serif;min-height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.count{color:var(--mute);font-size:15px;white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px;margin-top:22px}
+.card{display:flex;flex-direction:column;text-align:left;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg);color:var(--ink);font:inherit;padding:0;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(74,14,31,.14)}
+.card .ph{height:230px;background:#fff;display:flex;align-items:flex-end;justify-content:center;padding:14px;position:relative}
+.card .ph img{max-height:100%;max-width:70%;object-fit:contain}
+.type{position:absolute;top:10px;left:10px;font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;color:#fff}
+.t-레드{background:#8c1c3a}.t-화이트{background:#9a8a2a}.t-스파클링{background:#5d7383}
+.score{position:absolute;top:10px;right:10px;font-size:13px;font-weight:700;color:#4a0e1f;background:#f8e3e8;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.card .tx{padding:14px 16px 18px;display:grid;gap:4px;border-top:1px solid var(--line);flex:1;align-content:start}
+.card .pr{font-size:13px;color:var(--mute)}
+.card h3{font-size:19px;line-height:1.25}
+.card .meta{font-size:14px;color:var(--mute)}
+.card .note{font-size:14.5px;margin-top:4px}
+.empty{padding:48px 0;text-align:center;color:var(--mute)}
+</style>
+<section class="band wines" id="wines">
+  <div class="in">
+    <div class="head">
+      <h2>와인 리스트</h2>
+      <p>와인을 누르면 테이스팅 노트와 수상 내역을 볼 수 있습니다.</p>
+    </div>
+    <div class="filters">
+      <div class="chips" id="fCountry" role="group" aria-label="나라"></div>
+      <div class="srow">
+        <div class="chips" id="fType" role="group" aria-label="종류"></div>
+        <input id="q" type="search" placeholder="와인, 품종, 와이너리 검색" aria-label="와인 검색">
+        <span class="count" id="count"></span>
+      </div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<style>
+.wineries{background:var(--panel)}
+.wineries h2{margin-bottom:28px}
+.wy{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.w{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:22px;display:grid;gap:10px;align-content:start}
+.w .top{display:flex;align-items:center;gap:12px}
+.flag{display:flex;flex:none;height:26px;width:40px;border-radius:3px;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
+.flag i{flex:1}
+.w .c{font-size:14px;color:var(--mute)}
+.w h3{font-size:21px}
+.w p{font-size:15px}
+.w .go{justify-self:start;font:700 15px "Noto Sans KR",sans-serif;color:var(--red);background:none;border:0;padding:6px 0;cursor:pointer;text-decoration:underline;text-underline-offset:5px;min-height:40px}
+@media(max-width:960px){.wy{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.wy{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band wineries" id="wineries">
+  <div class="in">
+    <h2>함께하는 와이너리</h2>
+    <div class="wy" id="wy"></div>
+  </div>
+</section>
+
+<style>
+.about .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:28px 64px;align-items:start}
+.about .lead{font-size:17px;margin-top:16px}
+.pill{display:grid;gap:12px}
+.pill div{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 18px;padding:18px 20px;border:1px solid var(--line);border-radius:14px}
+.pill b{font-family:Hahmlet,serif;font-size:20px;color:var(--red);grid-row:span 2;min-width:5.5em}
+.pill span{color:var(--mute);font-size:15px}
+@media(max-width:760px){.about .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band about" id="about">
+  <div class="in">
+    <div>
+      <h2>와인을 중심에 둔 F&amp;B 회사</h2>
+      <p class="lead">리바인은 2018년에 설립되어 와인 수입·유통을 중심으로 한식 브랜드까지 운영합니다. 매장에서 매일 음식을 내는 회사이기에, 와인을 고르는 기준도 언제나 식탁입니다.</p>
+    </div>
+    <div class="pill">
+      <div><b>와인 수입</b><strong>5개국 6개 와이너리 공식 수입</strong><span>이탈리아 · 아르헨티나 · 칠레 · 스페인 · 미국</span></div>
+      <div><b>와인 유통</b><strong>레스토랑 · 바 · 리테일 납품</strong><span>매장 콘셉트와 메뉴에 맞춘 와인 리스트 제안</span></div>
+      <div><b>한식 브랜드</b><strong>직영 · 가맹 한식 브랜드 운영</strong><span>현장 경험을 와인 셀렉션과 페어링에 반영</span></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.contact{background:var(--deep);color:#fff}
+.contact .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:28px 64px}
+.contact .side p{margin-top:14px;opacity:.88}
+.contact ul{margin:20px 0 0;padding-left:1.1em;opacity:.9}
+form{display:grid;gap:14px;background:#fff;color:#1d1215;padding:clamp(20px,3vw,30px);border-radius:16px;align-self:start}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+label{display:grid;gap:6px;font-weight:500;font-size:15px}
+form input,form select,form textarea{font:16px/1.5 "Noto Sans KR",sans-serif;padding:11px 14px;border:1.5px solid #e1d3d7;border-radius:10px;background:#fff;color:#1d1215;min-height:48px;width:100%}
+form textarea{min-height:110px;resize:vertical}
+form button{font:700 16px "Noto Sans KR",sans-serif;min-height:52px;border:0;border-radius:999px;background:#8c1c3a;color:#fff;cursor:pointer}
+.msg{font-size:15px;color:#8c1c3a;font-weight:500;min-height:1.5em}
+@media(max-width:760px){.contact .in,.row2{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band contact" id="contact">
+  <div class="in">
+    <div class="side">
+      <h2>와인 납품 · 샘플 문의</h2>
+      <p>매장 성격과 메뉴를 알려주시면 어울리는 와인을 골라 제안드립니다.</p>
+      <ul><li>레스토랑 · 바 · 호텔 와인 리스트 구성</li><li>리테일 · 보틀숍 공급</li><li>행사 · 기업 선물용 와인</li></ul>
+      <p style="margin-top:22px;opacity:1;font-size:17px">전화 <a href="tel:07088703274" style="white-space:nowrap">070-8870-3274</a><br>이메일 <a href="mailto:tjswo3274@leevine.com">tjswo3274@leevine.com</a></p>
+    </div>
+    <form id="f" novalidate>
+      <div class="row2">
+        <label for="nm">이름 · 업체명<input id="nm" required autocomplete="organization"></label>
+        <label for="ph">연락처<input id="ph" required inputmode="tel" autocomplete="tel"></label>
+      </div>
+      <div class="row2">
+        <label for="tp">업종<select id="tp"><option>레스토랑</option><option>바 · 펍</option><option>호텔</option><option>리테일 · 보틀숍</option><option>기타</option></select></label>
+        <label for="wn">관심 와인<input id="wn" placeholder="예: 타피즈 블랙 티얼스"></label>
+      </div>
+      <label for="ms">문의 내용<textarea id="ms" required></textarea></label>
+      <button type="submit">문의 보내기</button>
+      <p class="msg" id="msg" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<style>
+.foot{background:#1d0a10;color:#e9dde0;font-size:15px;padding-block:40px}
+.foot .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 40px}
+.foot .logo{font-size:24px;color:#fff}
+.biz{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 18px;margin:0}
+.biz dt{opacity:.65;white-space:nowrap}
+.biz dd{margin:0}
+.foot .note{flex-basis:100%;opacity:.6;font-size:13px;border-top:1px solid rgba(255,255,255,.15);padding-top:14px}
+</style>
+<footer class="band foot">
+  <div class="in">
+    <div><a class="logo" href="#top">LEEVINE</a><p style="opacity:.8;margin-top:6px">주식회사 리바인 · since 2018</p></div>
+    <dl class="biz">
+      <dt>대표자</dt><dd>이경재</dd>
+      <dt>사업자등록번호</dt><dd>240-81-01208</dd>
+      <dt>주소</dt><dd>경기도 평택시 안중읍 안중북로 131 B동</dd>
+      <dt>전화</dt><dd><a href="tel:07088703274">070-8870-3274</a></dd>
+      <dt>이메일</dt><dd><a href="mailto:tjswo3274@leevine.com">tjswo3274@leevine.com</a></dd>
+    </dl>
+    <p class="note">와인 정보와 수상 내역은 리바인 제품설명서 기준입니다. 미성년자에게 주류를 판매하지 않습니다. © 2026 LEEVINE</p>
+  </div>
+</footer>
+
+<style>
+dialog{border:0;border-radius:18px;padding:0;max-width:min(760px,calc(100vw - 24px));width:100%;background:var(--bg);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.4)}
+dialog::backdrop{background:rgba(20,6,10,.6)}
+.dl{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr)}
+.dl .ph{background:#fff;display:flex;align-items:center;justify-content:center;padding:22px}
+.dl .ph img{max-height:380px;max-width:100%;object-fit:contain}
+.dl .tx{padding:26px 26px 24px;display:grid;gap:12px;align-content:start}
+.dl h3{font-size:28px}
+.dl table{border-collapse:collapse;font-size:15px;width:100%}
+.dl th{text-align:left;color:var(--mute);font-weight:500;padding:6px 14px 6px 0;white-space:nowrap;vertical-align:top}
+.dl td{padding:6px 0;border-bottom:1px solid var(--line)}
+.aw{display:flex;flex-wrap:wrap;gap:6px}
+.aw span{font-size:13.5px;font-weight:700;color:#4a0e1f;background:#f8e3e8;border-radius:999px;padding:3px 10px}
+.x{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:var(--panel);color:var(--ink);font-size:22px;cursor:pointer}
+.ask{justify-self:start;text-decoration:none;font-weight:700;color:#fff;background:#8c1c3a;border-radius:999px;padding:10px 20px;min-height:44px}
+@media(max-width:600px){.dl{grid-template-columns:minmax(0,1fr)}.dl .ph img{max-height:240px}}
+</style>
+<dialog id="dlg" aria-labelledby="dlgT"><button class="x" id="dlgX" aria-label="닫기">×</button><div class="dl" id="dlgB"></div></dialog>
+
+<script>
+{
+const C={IT:{n:'이탈리아',f:['#009246','#fff','#ce2b37']},AR:{n:'아르헨티나',f:['#74acdf','#fff','#74acdf'],v:1},CL:{n:'칠레',f:['#fff','#d52b1e'],v:1},ES:{n:'스페인',f:['#aa151b','#f1bf00','#f1bf00','#aa151b'],v:1},US:{n:'미국',f:['#b22234','#fff','#b22234','#fff','#3c3b6e'],v:1}};
+const P={
+ bosio:{n:'보시오 (Bosio)',c:'IT',r:'피에몬테 · 랑게',d:'랑게 지역에서 3대째 이어 온 가족 와이너리. 바롤로, 바르베라, 모스카토를 중심으로 밭부터 숙성까지 현대적인 설비를 갖추고 있습니다.'},
+ colle:{n:'콜레프리시오 (Collefrisio)',c:'IT',r:'아브루초 · 키에티',d:'아드리아해로 이어지는 아브루초 언덕의 프리사에서 2004년 3세대 양조가 두 사람이 시작했습니다. 감베로 로쏘, 비니탈리가 인정한 와이너리입니다.'},
+ tapiz:{n:'보데가스 타피즈 (Bodegas Tapiz)',c:'AR',r:'멘도사 · 우코 밸리',d:'페트뤼스를 44년간 만든 장 클로드 베루에가 독점 컨설턴트로 양조에 참여합니다. Wine&Spirits Top 100 와이너리(2017) 선정.'},
+ rodney:{n:'로드니 스트롱 (Rodney Strong)',c:'US',r:'캘리포니아 · 소노마 카운티',d:'소노마 카운티 13번째 와이너리. 11개의 자가 포도밭을 보유하고 국제 대회에서 꾸준히 수상하는 캘리포니아의 대표 생산자입니다.'},
+ neleman:{n:'보데가스 넬레만 (Bodegas Neleman)',c:'ES',r:'발렌시아 · 카사스 델 레이',d:'해발 900m 국립공원 고지대의 유기농·비건 와이너리. 첨가제 없이 양조하고 173병당 나무 한 그루를 심습니다. 젊은 디자이너들의 라벨로도 유명합니다.'},
+ marty:{n:'비냐 마티 (Viña Marty)',c:'CL',r:'센트럴 밸리',d:'샤토 무통 로칠드에서 14년간 일하며 오퍼스 원·알마비바 탄생에 참여한 파스칼 마티가 2008년 세운 와이너리. 5개 계곡의 싱글 빈야드에서 와인을 만듭니다.'}
+};
+// 데이터: 리바인 제품설명서 기준
+const W=[
+ {i:1,p:'bosio',n:'에노빌리아 모스카토 다스티',e:'Enobilia Moscato d’Asti',t:'스파클링',v:'N/V',g:'모스카토',a:'5.5%',k:'',s:[],o:'청포도·꽃·꿀 향, 은은한 버블과 중간 정도의 단맛. 과일, 숙성 치즈, 헤이즐넛 케이크와 잘 맞습니다.'},
+ {i:3,p:'tapiz',n:'타피즈 소비뇽 블랑',e:'Tapiz Sauvignon Blanc',t:'화이트',v:'2025',g:'소비뇽 블랑 100%',a:'12.5%',k:'',s:[],o:'갓 자른 풀과 자몽, 은은한 열대과일 향. 신선하고 산도가 날카롭지 않습니다.'},
+ {i:4,p:'tapiz',n:'타피즈 토론테스',e:'Tapiz Torrontés',t:'화이트',v:'2025',g:'토론테스 100%',a:'13.9%',k:'',s:[],o:'라임과 자스민, 장미, 오렌지꽃 향. 신선하고 우아하며 여운이 깁니다.'},
+ {i:5,p:'tapiz',n:'타피즈 말벡',e:'Tapiz Malbec',t:'레드',v:'2024',g:'말벡 100%',a:'14.0%',k:'',s:['제임스 서클링 91점'],o:'자두·체리·딸기에 오크의 초콜릿 향. 달콤한 타닌과 크리미한 마무리로 누구나 편하게 즐기는 말벡.'},
+ {i:6,p:'tapiz',n:'타피즈 샤르도네 피노 누아',e:'Tapiz Chardonnay Pinot Noir',t:'스파클링',v:'N/V',g:'샤르도네 50 · 피노 누아 50',a:'12.5%',k:'',s:[],o:'병 속 2차 발효, 12개월 숙성. 배·사과·감귤에 구운 빵 풍미, 지속적인 버블.'},
+ {i:7,p:'tapiz',n:'타피즈 알타 컬렉션 말벡',e:'Tapiz Alta Collection Malbec',t:'레드',v:'2021',g:'말벡 100%',a:'14%',k:'',s:['와인 스펙테이터 2023 TOP 10'],o:'블랙베리·자두에 꽃과 스파이스. 풍성하고 부드러운 타닌이 우아합니다.'},
+ {i:8,p:'tapiz',n:'타피즈 블랙 티얼스',e:'Tapiz Black Tears',t:'레드',v:'2022',g:'말벡 100%',a:'14.5%',k:'',s:['제임스 서클링 96점','팀 앳킨 95점','소믈리에스 초이스 96점'],o:'타피즈의 두 번째 상위 등급. 18개월 프렌치 오크, 12개월 병 숙성. 2023 제임스 서클링 방한 만찬 와인.'},
+ {i:9,p:'tapiz',n:'와피사 언더워터 말벡',e:'Wapisa Underwater Malbec',t:'레드',v:'2017',g:'말벡 100%',a:'14%',k:'',s:[],o:'파타고니아 말벡을 수심 100m 바다에서 숙성. 바다 숙성의 미네랄리티, 둥글고 긴 여운.'},
+ {i:11,p:'rodney',n:'로드니 스트롱 올드 바인 진판델',e:'Rodney Strong Old Vines Zinfandel',t:'레드',v:'2018',g:'진판델 96 · 쁘띠 쉬라 3 · 투리가 나시오날 1',a:'14.5%',k:'',s:['샌디에이고 W&S 챌린지 91점 금상'],o:'블랙베리·자두·바닐라. 부드러운 타닌의 미디엄-풀바디, 균형이 좋습니다.'},
+ {i:12,p:'rodney',n:'로드니 스트롱 피노 누아',e:'Rodney Strong Pinot Noir',t:'레드',v:'2018',g:'피노 누아 100%',a:'14.5%',k:'러시안 리버 밸리',s:['소믈리에스 초이스 금상 95점','선셋 국제 와인 대회 더블 골드'],o:'스모키한 향과 붉은 과실, 바닐라. 따뜻하고 부드러운 피니시.'},
+ {i:13,p:'rodney',n:'로드니 스트롱 알렉산더 밸리 카베르네 소비뇽',e:'Rodney Strong Alexander Valley Cabernet Sauvignon',t:'레드',v:'2018',g:'카베르네 소비뇽 95 외',a:'14.5%',k:'',s:['디캔터 95점 (2016 빈티지)'],o:'카시스와 밀크 초콜릿, 24개월 숙성의 구조감. 스테이크가 바로 떠오르는 와인.'},
+ {i:14,p:'rodney',n:'로드니 스트롱 리저브 카베르네 소비뇽',e:'Rodney Strong Reserve Cabernet Sauvignon',t:'레드',v:'2016',g:'카베르네 소비뇽 100%',a:'15.0%',k:'',s:['디캔터 92점 은상','와인 인수지애스트 90점'],o:'블랙커런트·카시스·바이올렛. 벨벳 같은 질감에 허브, 바닐라, 코코아.'},
+ {i:16,p:'colle',n:'콜레프리시오 인 앤 아웃',e:'Collefrisio In&Out',t:'레드',v:'2020',g:'몬테풀치아노 다브루초 100%',a:'14%',k:'DOC',s:['루카 마로니 97점'],o:'석류·제비꽃·송로버섯과 향신료. 검은 과일이 묵직하고 벨벳처럼 부드럽습니다.'},
+ {i:17,p:'colle',n:'콜레프리시오 프리미티보',e:'Collefrisio Primitivo',t:'레드',v:'2024',g:'프리미티보 100%',a:'15.0%',k:'IGT',s:[],o:'블랙베리·자두·블루베리·초콜릿. 과일이 풍부한 풀바디, 달콤한 음식과 추천.'},
+ {i:18,p:'colle',n:'콜레프리시오 세미스',e:'Collefrisio Semis',t:'레드',v:'2013',g:'몬테풀치아노 다브루초 100%',a:'14.5%',k:'DOC',s:['루카 마로니 94점','디캔터 94점'],o:'마라스카 체리·송로버섯·정향. 매끄러운 벨벳 질감과 끈질긴 피니시.'},
+ {i:19,p:'colle',n:'콜레프리시오 콘프론토',e:'Collefrisio Confronto',t:'레드',v:'2014',g:'몬테풀치아노 50 · 프리미티보 50',a:'14.0%',k:'',s:[],o:'몬테풀치아노와 프리미티보를 반씩. 붉은 과일과 향신료, 탄탄한 구조.'},
+ {i:20,p:'colle',n:'비냐콰드라 프레스티지 몬테풀치아노',e:'Vignaquadra Prestige Montepulciano d’Abruzzo',t:'레드',v:'2021',g:'몬테풀치아노 다브루초 100%',a:'14.0%',k:'DOC',s:['루카 마로니 97점 (2019 빈티지)'],o:'익은 붉은 과일, 체리, 후추, 초콜릿. 엘레강스하고 여운이 깁니다.'},
+ {i:21,p:'colle',n:'콜레프리시오 아파시멘토',e:'Collefrisio Appassimento',t:'레드',v:'2022',g:'몬테풀치아노 60 · 산지오베제 20 · 메를로 20',a:'14.0%',k:'',s:['루카 마로니 98점','루카 마로니 99점 (2021 빈티지)'],o:'말린 포도의 진한 단맛, 라즈베리와 다크 초콜릿. 소스 곁들인 고기, 토마토 요리, 티라미수까지.'},
+ {i:22,p:'colle',n:'테누타 줄리아노',e:'Tenuta Giuliano',t:'레드',v:'2019',g:'몬테풀치아노 다브루초 100%',a:'14.0%',k:'',s:[],o:'체리와 자두의 잘 익은 과일 향. 균형이 좋고 피니시가 깁니다.'},
+ {i:23,p:'colle',n:'콜레프리시오 마그놀리아 비앙코',e:'Collefrisio Magnolia Bianco',t:'화이트',v:'2025',g:'소비뇽 블랑 · 팔랑기나 · 트레비아노 · 트라미너',a:'13%',k:'',s:['루카 마로니 98점'],o:'리치·망고·파인애플·백도. 시트러스와 구아바가 이어지는 산뜻한 풀바디.'},
+ {i:24,p:'colle',n:'비냐콰드라 페코리노',e:'Vignaquadra Pecorino',t:'화이트',v:'2025',g:'페코리노 100%',a:'13.5%',k:'IGT',s:['루카 마로니 95점','디캔터 은상 (2019 빈티지)','감베로 로쏘 2 비키에리'],o:'진한 녹차와 복숭아 향. 부드러운 산미와 미네랄리티.'},
+ {i:25,p:'colle',n:'콜레프리시오 파세리나 엑스트라 드라이',e:'Collefrisio Passerina Extra Dry',t:'스파클링',v:'N/V',g:'파세리나 100%',a:'12%',k:'',s:[],o:'사과·바나나에 자스민. 즙이 많고 시트러스 뒷맛, 부드러운 버블.'},
+ {i:27,p:'neleman',n:'넬레만 카바 브뤼 오가닉',e:'Neleman Cava Brut Organic',t:'스파클링',v:'N/V',g:'마카베오 85 · 샤르도네 15',a:'11.5%',k:'D.O. Valencia',s:[],o:'페이스트리 같은 우아함에 과일과 감귤. 지속적인 버블과 긴 여운.'},
+ {i:28,p:'neleman',n:'올 데이 롱 템프라니요',e:'All Day Long Tempranillo',t:'레드',v:'2020',g:'템프라니요 100%',a:'13.5%',k:'Vino de Mesa',s:[],o:'가죽과 체리, 은은한 꽃향. 자두·무화과에 삼나무와 담배 뉘앙스.'},
+ {i:29,p:'neleman',n:'올 데이 롱 마카베오',e:'All Day Long Macabeo',t:'화이트',v:'2020',g:'마카베오 100%',a:'12%',k:'D.O. Valencia',s:[],o:'라임·사과·감귤. 가벼운 바디와 낮은 산도로 샐러드, 식전주에 좋습니다.'},
+ {i:30,p:'neleman',n:'넬레만 템프라니요 모나스트렐',e:'Neleman Tempranillo Monastrell',t:'레드',v:'2024',g:'템프라니요 65 · 모나스트렐 35',a:'13.0%',k:'D.O.P. Valencia',s:[],o:'산딸기 같은 붉은 과일과 좋은 산도. 매콤한 음식, 피자와 잘 맞습니다.'},
+ {i:31,p:'neleman',n:'비클 비오니에-베르딜',e:'Bikle Viognier-Verdil',t:'화이트',v:'2020',g:'베르딜 60 · 비오니에 40',a:'11.5%',k:'D.O.P. Valencia',s:[],o:'레몬·라임에 꽃과 감귤. 가벼운 바디, 신선한 산도.'},
+ {i:32,p:'neleman',n:'누클리 틴토',e:'Nucli Tinto',t:'레드',v:'2024',g:'템프라니요 · 보발',a:'13%',k:'',s:[],o:'제비꽃·체리·발사믹. 부드러운 타닌, 단기 오크 숙성의 스모키함과 감초.'},
+ {i:33,p:'neleman',n:'누클리 블랑코',e:'Nucli Blanco',t:'화이트',v:'2020',g:'마카베오 70 · 소비뇽 블랑 30',a:'12%',k:'D.O. Valencia',s:[],o:'감귤·복숭아·자몽·카모마일. 깔끔하고 바삭한 화이트.'},
+ {i:34,p:'neleman',n:'시그니처 크리안자',e:'Signature Crianza Monastrell & Tempranillo',t:'레드',v:'2016',g:'모나스트렐 80 · 템프라니요 20',a:'14%',k:'D.O.P. Valencia',s:['챌린지 밀레짐 비오 은상'],o:'검은·붉은 과실에 바닐라, 초콜릿, 후추, 토스트. 크리미하고 복합적입니다.'},
+ {i:35,p:'neleman',n:'저스트 F♠킹 굿 레드',e:'Just F♠cking Good Red',t:'레드',v:'2020',g:'마슬란',a:'14.5%',k:'D.O.P. Valencia',s:['디캔터 90점 (2019)','문두스 비니 은상','로버트 파커 87점 (2018)'],o:'산딸기·블루베리·블랙베리에 오크와 바닐라. 벨벳 타닌.'},
+ {i:36,p:'neleman',n:'저스트 F♥킹 굿 화이트',e:'Just F♥cking Good White',t:'화이트',v:'2020',g:'베르딜 70 · 소비뇽 블랑 · 비오니에 · 샤르도네',a:'13.0%',k:'D.O.P. Valencia',s:['디캔터 87점','문두스 비니 금상'],o:'파인애플·망고에 코코넛과 꿀. 실키하고 크리미합니다.'},
+ {i:37,p:'neleman',n:'넬레만 보발',e:'Neleman Bobal',t:'레드',v:'2018',g:'보발 100%',a:'14.5%',k:'D.O.P. Valencia',s:['디캔터 90점','팀 앳킨 93점'],o:'붉은 과일·유칼립투스·민트. 오리 요리, 찌개, 매운 음식과도 어울립니다.'},
+ {i:39,p:'marty',n:'세르 메를로',e:'Ser Merlot',t:'레드',v:'2018',g:'메를로 100%',a:'14.5%',k:'D.O. Maipo',s:['데스코르차도스 95점'],o:'마이포 알토 피르케의 싱글 빈야드. 카시스와 가죽, 향신료, 둥근 타닌.'},
+ {i:40,p:'marty',n:'세르 카르메네르',e:'Ser Carmenère',t:'레드',v:'2018',g:'카르메네르 100%',a:'15%',k:'D.O. Maipo',s:['데스코르차도스 94점'],o:'잘 익은 검은 과일과 자두, 꽃과 미네랄, 바닐라와 토스트.'},
+ {i:41,p:'marty',n:'칼락',e:'Kalak',t:'레드',v:'2019',g:'블렌드',a:'14.5%',k:'D.O. Rapel',s:['데스코르차도스 94점','제임스 서클링 90점'],o:'붉은·검은 과일에 담배와 후추, 바닐라. 광택 있는 타닌, 고기 요리와 좋습니다.'},
+ {i:42,p:'marty',n:'구트 다르장 피노 누아',e:'Goutte d’Argent Pinot Noir',t:'레드',v:'2023',g:'피노 누아 100%',a:'13.0%',k:'D.O. Casablanca',s:['데스코르차도스 93점'],o:'사케 효모로 빚은 피노 누아. 체리·크랜베리·장미, 맑은 산미의 부르고뉴 스타일.'},
+ {i:43,p:'marty',n:'구트 다르장 샤르도네',e:'Goutte d’Argent Chardonnay',t:'화이트',v:'2024',g:'샤르도네 100%',a:'13.5%',k:'D.O. Leyda',s:['데스코르차도스 93점'],o:'배·백도·흰꽃에 쌀누룩 향. 깨끗한 산미와 감칠맛, 샤블리와 사케의 감성.'},
+ {i:44,p:'marty',n:'구트 다르장 소비뇽 블랑',e:'Goutte d’Argent Sauvignon Blanc',t:'화이트',v:'2024',g:'소비뇽 블랑 100%',a:'14.0%',k:'D.O. Leyda',s:['제임스 서클링 2025 TOP 100','데스코르차도스 94점'],o:'라임·자몽·유자·레몬그라스. 시트러스가 터지는 선명한 산미와 감칠맛.'},
+ {i:45,p:'marty',n:'마리포사 알레그레 카베르네 소비뇽',e:'Mariposa Alegre Cabernet Sauvignon',t:'레드',v:'2021',g:'카베르네 소비뇽 100%',a:'14.0%',k:'D.O. Colchagua',s:['데스코르차도스 92점'],o:'블랙베리·카시스·멘톨에 시가 박스와 바닐라. 강하면서도 우아한 풀바디.'},
+ {i:47,p:'marty',n:'마리포사 알레그레 카르메네르',e:'Mariposa Alegre Carmenère',t:'레드',v:'2020',g:'카르메네르 100%',a:'14.5%',k:'D.O. Cachapoal',s:['데스코르차도스 91점','제임스 서클링 91점'],o:'라즈베리·체리에 흑후추, 커피, 바닐라. 시간이 지날수록 더 열립니다.'},
+ {i:48,p:'marty',n:'파차 카베르네 소비뇽',e:'Pacha Cabernet Sauvignon',t:'레드',v:'2021',g:'카베르네 소비뇽 100%',a:'13.5%',k:'D.O. Central Valley',s:['데스코르차도스 86점'],o:'블랙베리·자두에 달콤한 향신료와 다크 초콜릿. 둥글고 긴 피니시.'},
+ {i:49,p:'marty',n:'파차 메를로',e:'Pacha Merlot',t:'레드',v:'2019',g:'메를로 100%',a:'14.5%',k:'D.O. Central Valley',s:[],o:'체리·블랙베리·다크 초콜릿·육두구. 부드러운 타닌의 잘 짜인 메를로.'},
+ {i:50,p:'marty',n:'파차 소비뇽 블랑',e:'Pacha Sauvignon Blanc',t:'화이트',v:'2023',g:'소비뇽 블랑 100%',a:'13.5%',k:'',s:['데스코르차도스 88점'],o:'열대과일과 자몽, 신선한 허브. 바삭한 산도의 청량감.'},
+ {i:51,p:'marty',n:'차카 카베르네 소비뇽',e:'Chaka Cabernet Sauvignon',t:'레드',v:'2023',g:'카베르네 소비뇽 100%',a:'13.5%',k:'D.O. Central Valley',s:[],o:'잘 익은 자두와 딸기, 즙이 많은 벨벳 타닌. 바로 마시기 좋습니다.'},
+ {i:52,p:'marty',n:'차카 메를로',e:'Chaka Merlot',t:'레드',v:'2023',g:'메를로 100%',a:'13.5%',k:'D.O. Central Valley',s:[],o:'블랙베리와 딸기, 미네랄. 비단 같은 타닌으로 가볍게 즐기는 메를로.'},
+ {i:53,p:'marty',n:'차카 샤르도네',e:'Chaka Chardonnay',t:'화이트',v:'2024',g:'샤르도네 100%',a:'13.0%',k:'D.O. Central Valley',s:[],o:'복숭아·바나나·파인애플. 오크 없이 상큼한 클래식 샤르도네.'},
+ {i:54,p:'marty',n:'차카 소비뇽 블랑',e:'Chaka Sauvignon Blanc',t:'화이트',v:'2024',g:'소비뇽 블랑 100%',a:'13.5%',k:'D.O. Central Valley',s:[],o:'라임·레몬·자몽·청사과에 허브와 젖은 돌. 차갑고 드라이한 쿨 클라이밋 스타일.'}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const flag=c=>`<span class="flag" style="flex-direction:${C[c].v?'column':'row'}">${C[c].f.map(x=>`<i style="background:${x}"></i>`).join('')}</span>`;
+const img=w=>`b/p${w.i}.webp`;
+document.getElementById('nWines').textContent=W.length;
+
+document.getElementById('shelf').innerHTML=[16,25,17,13,22,39,21,44,27].map(i=>{const w=W.find(x=>x.i===i);return `<img src="${img(w)}" alt="${esc(w.n)}">`}).join('');
+
+const st={c:'전체',t:'전체',q:''};
+const countries=['전체',...Object.keys(C).map(k=>C[k].n)];
+const types=['전체','레드','화이트','스파클링'];
+const chips=(el,list,key)=>{el.innerHTML=list.map(x=>`<button type="button" class="chip" aria-pressed="${st[key]===x}" data-v="${esc(x)}">${esc(x)}${key==='c'&&x!=='전체'?' '+W.filter(w=>C[P[w.p].c].n===x).length:''}</button>`).join('')};
+const fC=document.getElementById('fCountry'),fT=document.getElementById('fType'),grid=document.getElementById('grid'),cnt=document.getElementById('count');
+function render(){
+  chips(fC,countries,'c');chips(fT,types,'t');
+  const q=st.q.trim().toLowerCase();
+  const list=W.filter(w=>(st.c==='전체'||C[P[w.p].c].n===st.c)&&(st.t==='전체'||w.t===st.t)&&(!q||[w.n,w.e,w.g,P[w.p].n].join(' ').toLowerCase().includes(q)));
+  cnt.textContent=`${list.length}종`;
+  grid.innerHTML=list.length?list.map(w=>`<button type="button" class="card" data-i="${w.i}"><div class="ph"><span class="type t-${w.t}">${w.t}</span>${w.s.length?`<span class="score">${esc(w.s[0].replace(/\s*\(.*\)/,''))}</span>`:''}<img loading="lazy" src="${img(w)}" alt=""></div><div class="tx"><span class="pr">${esc(P[w.p].n.split(' (')[0])} · ${C[P[w.p].c].n}</span><h3>${esc(w.n)}</h3><span class="meta">${esc(w.v)} · ${esc(w.g)}</span><p class="note">${esc(w.o.split('. ')[0].replace(/\.$/,''))}.</p></div></button>`).join(''):'<p class="empty">조건에 맞는 와인이 없습니다. 필터를 바꿔 보세요.</p>';
+}
+fC.addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){st.c=b.dataset.v;render()}});
+fT.addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){st.t=b.dataset.v;render()}});
+document.getElementById('q').addEventListener('input',e=>{st.q=e.target.value;render()});
+
+const dlg=document.getElementById('dlg'),dB=document.getElementById('dlgB');
+function open(i){
+  const w=W.find(x=>x.i===i);if(!w)return;const p=P[w.p];
+  dB.innerHTML=`<div class="ph"><img src="${img(w)}" alt="${esc(w.n)} 병"></div><div class="tx"><span class="pr" style="color:var(--mute);font-size:14px">${esc(p.n)} · ${C[p.c].n}</span><h3 id="dlgT">${esc(w.n)}</h3><span style="color:var(--mute)">${esc(w.e)}</span>${w.s.length?`<div class="aw">${w.s.map(s=>`<span>${esc(s)}</span>`).join('')}</div>`:''}<p>${esc(w.o)}</p><table><tr><th>종류</th><td>${w.t}</td></tr><tr><th>빈티지</th><td>${esc(w.v)}</td></tr><tr><th>품종</th><td>${esc(w.g)}</td></tr><tr><th>산지</th><td>${esc(p.r)}</td></tr><tr><th>알코올</th><td>${esc(w.a)}</td></tr>${w.k?`<tr><th>등급</th><td>${esc(w.k)}</td></tr>`:''}</table><a class="ask" href="#contact" id="ask">이 와인 문의하기</a></div>`;
+  document.getElementById('ask').addEventListener('click',()=>{document.getElementById('wn').value=w.n;dlg.close()});
+  try{dlg.showModal()}catch(err){dlg.setAttribute('open','')}
+}
+grid.addEventListener('click',e=>{const c=e.target.closest('.card');if(c)open(+c.dataset.i)});
+document.getElementById('dlgX').addEventListener('click',()=>dlg.close());
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+
+document.getElementById('wy').innerHTML=Object.entries(P).map(([k,p])=>`<article class="w"><div class="top">${flag(p.c)}<span class="c">${C[p.c].n} · ${esc(p.r)}</span></div><h3>${esc(p.n)}</h3><p>${esc(p.d)}</p><button type="button" class="go" data-c="${C[p.c].n}" data-q="${esc(p.n.split(' (')[0])}">와인 ${W.filter(w=>w.p===k).length}종 보기 →</button></article>`).join('');
+document.getElementById('wy').addEventListener('click',e=>{const b=e.target.closest('.go');if(!b)return;st.c=b.dataset.c;st.t='전체';st.q='';document.getElementById('q').value='';render();document.getElementById('wines').scrollIntoView()});
+
+const f=document.getElementById('f'),msg=document.getElementById('msg');
+f.addEventListener('submit',e=>{e.preventDefault();const miss=['nm','ph','ms'].filter(id=>!document.getElementById(id).value.trim());if(miss.length){msg.textContent='업체명, 연락처, 문의 내용을 적어 주세요.';document.getElementById(miss[0]).focus();return}msg.textContent='입력 확인 완료. 빠른 상담은 070-8870-3274 또는 tjswo3274@leevine.com 으로 연락 주세요.'});
+render();
+}
+</script>
+</body>
+</html>
